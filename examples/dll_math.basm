@@ -1,0 +1,19 @@
+.dllname mathlib
+
+.section text
+
+add_two:
+  ; ABI: rdi, rsi -> rdi + rsi
+  mov rax, rdi
+  add rax, rsi
+  ret
+
+mul_three:
+  ; ABI: rdi, rsi, rdx -> rdi * rsi * rdx
+  mov rax, rdi
+  imul rax, rsi
+  imul rax, rdx
+  ret
+
+.export add_two
+.export mul_three

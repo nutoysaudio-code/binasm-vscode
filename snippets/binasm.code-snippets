@@ -1,0 +1,221 @@
+{
+  "AOT Program Skeleton": {
+    "prefix": "binasm-aot",
+    "body": [
+      "programa \"${1:program_name}\"",
+      "",
+      "main {",
+      "  ${2:mov rax, 42}",
+      "  ${3:ret}",
+      "}"
+    ],
+    "description": "AOT dialect program skeleton with programa and main block"
+  },
+  "Interpreter Program Skeleton": {
+    "prefix": "binasm-interp",
+    "body": [
+      "${1:mov rax, 42}",
+      "${2:add rax, 7}",
+      "${3:ret}",
+      "end;"
+    ],
+    "description": "Interpreter dialect program skeleton with end;"
+  },
+  "L1 Structured Program": {
+    "prefix": "binasm-l1",
+    "body": [
+      "var ${1:name}: ${2:i64} = ${3:0};",
+      "var ${4:name}: ${5:u8}[${6:64}];",
+      "",
+      "func ${7:func_name}(${8:param}: ${9:i64}) -> ${10:i64} {",
+      "  let ${11:result} = ${8:param} + ${12:1};",
+      "  return ${11:result};",
+      "}",
+      "",
+      "main {",
+      "  ${13:let x = read(buf, 64);}",
+      "  ${14:print \"hello\";}",
+      "  ret",
+      "}"
+    ],
+    "description": "L1 structured assembly with variables, functions, and main block"
+  },
+  "Data Section with Strings": {
+    "prefix": "binasm-data",
+    "body": [
+      ".section data",
+      "",
+      "msg: db ${1:0x48}, ${2:0x65}, ${3:0x6C}, ${4:0x6C}, ${5:0x6F}, ${6:0x00}",
+      "len: dq ${7:6}",
+      "",
+      ".section text"
+    ],
+    "description": "Data section with byte/word/dword/qword definitions"
+  },
+  "PE Window (Win32 GUI)": {
+    "prefix": "binasm-pe-window",
+    "body": [
+      "programa \"window_demo\"",
+      "",
+      ".section text",
+      "",
+      "; imports",
+      ".extern GetModuleHandleW",
+      ".extern RegisterClassExW",
+      ".extern CreateWindowExW",
+      ".extern ShowWindow",
+      ".extern GetMessageW",
+      ".extern TranslateMessage",
+      ".extern DispatchMessageW",
+      ".extern DefWindowProcW",
+      ".extern PostQuitMessage",
+      "",
+      "main {",
+      "  ; stack alignment",
+      "  sub rsp, 56",
+      "  ",
+      "  ; GetModuleHandleW(0)",
+      "  xor rcx, rcx",
+      "  call GetModuleHandleW",
+      "  ",
+      "  ; ... window creation code",
+      "  ",
+      "  add rsp, 56",
+      "  ret",
+      "}",
+      "",
+      "wndproc:",
+      "  ; window procedure",
+      "  ret"
+    ],
+    "description": "PE32+ window template with Win32 API imports"
+  },
+  "DLL Export": {
+    "prefix": "binasm-dll",
+    "body": [
+      ".dllname ${1:mylib}",
+      "",
+      ".section text",
+      "",
+      "${2:func_name}:",
+      "  ; ABI: rdi, rsi, rdx, rcx, r8, r9",
+      "  mov rax, rdi",
+      "  add rax, rsi",
+      "  ret",
+      "",
+      ".export ${2:func_name}"
+    ],
+    "description": "DLL export with C-compatible thunk (up to 6 args)"
+  },
+  "DLL with Init": {
+    "prefix": "binasm-dll-init",
+    "body": [
+      ".dllname ${1:mylib}",
+      "",
+      ".section data",
+      "",
+      "state: dq 0",
+      "",
+      ".section text",
+      "",
+      "init:",
+      "  mov qword [rip + state], 0",
+      "  ret",
+      "",
+      "${2:func_name}:",
+      "  mov rax, [rip + state]",
+      "  add rax, rdi",
+      "  mov [rip + state], rax",
+      "  ret",
+      "",
+      ".export init",
+      ".export ${2:func_name}"
+    ],
+    "description": "DLL with init export and instance state"
+  },
+  "SSE Scalar Float": {
+    "prefix": "binasm-sse-float",
+    "body": [
+      "movss xmm0, [rip + ${1:float_val}]",
+      "addss xmm0, [rip + ${2:float_val2}]",
+      "movss [rip + ${3:result}], xmm0"
+    ],
+    "description": "SSE scalar f32 operations"
+  },
+  "SSE Packed Float (4 lanes)": {
+    "prefix": "binasm-sse-packed",
+    "body": [
+      "movups xmm0, [rip + ${1:array1}]",
+      "addps xmm0, [rip + ${2:array2}]",
+      "movups [rip + ${3:result}], xmm0"
+    ],
+    "description": "SSE packed f32 (128-bit, 4 lanes)"
+  },
+  "AVX2 Packed Float": {
+    "prefix": "binasm-avx2",
+    "body": [
+      "vmovups ymm0, [rip + ${1:array1}]",
+      "vaddps ymm0, ymm0, [rip + ${2:array2}]",
+      "vmovups [rip + ${3:result}], ymm0"
+    ],
+    "description": "AVX2 256-bit packed f32 operations"
+  },
+  "Function with Stack Frame": {
+    "prefix": "binasm-func",
+    "body": [
+      "${1:func_name}:",
+      "  push rbp",
+      "  mov rbp, rsp",
+      "  sub rsp, ${2:32}",
+      "  ",
+      "  ${3:; function body}",
+      "  ",
+      "  add rsp, ${2:32}",
+      "  pop rbp",
+      "  ret"
+    ],
+    "description": "Function with proper stack frame (callee-saved rbp)"
+  },
+  "Conditional Jump": {
+    "prefix": "binasm-if",
+    "body": [
+      "cmp rax, ${1:0}",
+      "je ${2:label_else}",
+      "  ${3:; true branch}",
+      "  jmp ${4:label_end}",
+      "${2:label_else}:",
+      "  ${5:; false branch}",
+      "${4:label_end}:"
+    ],
+    "description": "Conditional jump pattern"
+  },
+  "Loop": {
+    "prefix": "binasm-loop",
+    "body": [
+      "mov rcx, ${1:10}",
+      "${2:loop_start}:",
+      "  ${3:; loop body}",
+      "  dec rcx",
+      "  jnz ${2:loop_start}"
+    ],
+    "description": "Loop with rcx counter"
+  },
+  "Guard Runtime": {
+    "prefix": "binasm-guard",
+    "body": [
+      ".guard on",
+      ".guard ro ${1:1048576} ${2:2048}",
+      ".guard maxwrites ${3:1}"
+    ],
+    "description": "Runtime guard configuration"
+  },
+  "Agent Protocol Request": {
+    "prefix": "binasm-agent",
+    "body": [
+      "validate ${1:3} ${2:0} ${3:42}",
+      "assemble ${1:3} ${2:0} ${3:42}",
+      "done"
+    ],
+    "description": "Agent protocol request example"
+  }
+}

@@ -1,0 +1,5 @@
+; Interpreter dialect example
+mov rax, 42
+add rax, 7
+mov rbx, rax
+end;

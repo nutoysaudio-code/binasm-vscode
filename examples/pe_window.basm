@@ -1,0 +1,119 @@
+programa "window_demo"
+
+.section text
+
+.extern GetModuleHandleW
+.extern RegisterClassExW
+.extern CreateWindowExW
+.extern ShowWindow
+.extern UpdateWindow
+.extern GetMessageW
+.extern TranslateMessage
+.extern DispatchMessageW
+.extern DefWindowProcW
+.extern PostQuitMessage
+.extern LoadCursorW
+.extern LoadIconW
+
+main {
+  sub rsp, 56
+  
+  xor rcx, rcx
+  call GetModuleHandleW
+  mov [rip + hInstance], rax
+  
+  ; WNDCLASSEXW setup
+  lea rcx, [rip + wc]
+  mov dword [rcx], 80              ; cbSize
+  mov dword [rcx + 4], 3           ; CS_HREDRAW | CS_VREDRAW
+  lea rax, [rip + wndproc]
+  mov [rcx + 8], rax               ; lpfnWndProc
+  xor rax, rax
+  mov [rcx + 16], rax              ; cbClsExtra
+  mov [rcx + 20], rax              ; cbWndExtra
+  mov rax, [rip + hInstance]
+  mov [rcx + 24], rax              ; hInstance
+  xor rcx, rcx
+  call LoadIconW
+  mov [rcx + 32], rax              ; hIcon
+  mov rcx, [rip + hInstance]
+  mov rdx, 32512                   ; IDC_ARROW
+  call LoadCursorW
+  mov [rip + wc + 40], rax         ; hCursor
+  mov dword [rip + wc + 48], 6     ; COLOR_WINDOW + 1
+  xor rax, rax
+  mov [rip + wc + 56], rax         ; lpszMenuName
+  lea rax, [rip + className]
+  mov [rip + wc + 64], rax         ; lpszClassName
+  call LoadIconW
+  mov [rip + wc + 72], rax         ; hIconSm
+  
+  lea rcx, [rip + wc]
+  call RegisterClassExW
+  
+  ; CreateWindowExW
+  xor rcx, rcx
+  lea rdx, [rip + className]
+  lea r8, [rip + windowTitle]
+  mov r9, 0x00CF0000               ; WS_OVERLAPPEDWINDOW
+  mov dword [rsp + 32], 100        ; x
+  mov dword [rsp + 36], 100        ; y
+  mov dword [rsp + 40], 640        ; width
+  mov dword [rsp + 44], 480        ; height
+  xor rax, rax
+  mov [rsp + 48], rax              ; hWndParent
+  mov [rsp + 56], rax              ; hMenu
+  mov rax, [rip + hInstance]
+  mov [rsp + 64], rax              ; hInstance
+  xor rax, rax
+  mov [rsp + 72], rax              ; lpParam
+  call CreateWindowExW
+  mov [rip + hWnd], rax
+  
+  mov rcx, rax
+  mov rdx, 5                       ; SW_SHOW
+  call ShowWindow
+  
+  mov rcx, [rip + hWnd]
+  call UpdateWindow
+  
+.msg_loop:
+  lea rcx, [rip + msg]
+  xor rdx, rdx
+  xor r8, r8
+  xor r9, r9
+  call GetMessageW
+  test rax, rax
+  jz .exit
+  
+  lea rcx, [rip + msg]
+  call TranslateMessage
+  lea rcx, [rip + msg]
+  call DispatchMessageW
+  jmp .msg_loop
+  
+.exit:
+  mov rcx, [rip + msg + 24]        ; wParam
+  add rsp, 56
+  ret
+
+wndproc:
+  ; rcx = hwnd, rdx = msg, r8 = wParam, r9 = lParam
+  cmp rdx, 2                       ; WM_DESTROY
+  jne .def
+  xor rcx, rcx
+  call PostQuitMessage
+  xor rax, rax
+  ret
+  
+.def:
+  jmp DefWindowProcW
+
+.section data
+hInstance: dq 0
+hWnd: dq 0
+className: dw 66, 105, 110, 97, 115, 109, 87, 105, 110, 100, 111, 119, 0
+windowTitle: dw 66, 105, 110, 65, 83, 77, 32, 87, 105, 110, 100, 111, 119, 0
+
+wc: times 80 db 0
+msg: times 48 db 0

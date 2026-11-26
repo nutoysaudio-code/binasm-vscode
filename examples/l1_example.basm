@@ -1,0 +1,15 @@
+var buf: u8[64];
+var n = read(buf, 64);
+
+func add_two(x: i64) -> i64 {
+  let result = x + 2;
+  return result;
+}
+
+main {
+  let x = add_two(21);
+  print "Result: ";
+  print x;
+  print "\n";
+  ret
+}

@@ -1,0 +1,92 @@
+{
+  "name": "binasm-vscode",
+  "displayName": "BinASM Assembly Language",
+  "description": "Syntax highlighting, code snippets, and real-time linter for BinASM - certified semantic x86-64 assembler & L1 structured assembly",
+  "version": "1.0.1",
+  "publisher": "MartinAlejandroOviedo",
+  "license": "MIT",
+  "icon": "icons/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MartinAlejandroOviedo/binasm-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MartinAlejandroOviedo/binasm-vscode/issues"
+  },
+  "homepage": "https://github.com/MartinAlejandroOviedo/binasm-vscode#readme",
+  "keywords": [
+    "binasm",
+    "basm",
+    "assembly",
+    "x86-64",
+    "assembler",
+    "l1",
+    "system programming",
+    "pe",
+    "elf",
+    "programming languages"
+  ],
+  "categories": [
+    "Programming Languages"
+  ],
+  "files": [
+    "package.json",
+    "readme.md",
+    "changelog.md",
+    "language-configuration.json",
+    "syntax/binasm.tmLanguage.json",
+    "snippets/binasm.code-snippets",
+    "dist/extension.js",
+    "icons/icon.svg",
+    "icons/icon.png",
+    "icons/icon24.png",
+    "icons/icon32.png",
+    "icons/icon48.png",
+    "icons/icon128.png",
+    "examples/"
+  ],
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "activationEvents": [
+    "onLanguage:binasm"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "binasm",
+        "aliases": [
+          "BinASM",
+          "basm"
+        ],
+        "extensions": [
+          ".basm"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "binasm",
+        "scopeName": "source.binasm",
+        "path": "./syntax/binasm.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "binasm",
+        "path": "./snippets/binasm.code-snippets"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "echo \"Nothing to compile\" && echo \"Extension is pure JavaScript\"",
+    "lint": "node -c dist/extension.js"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.0",
+    "@types/vscode": "^1.74.0"
+  }
+}

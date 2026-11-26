@@ -1,0 +1,17 @@
+programa "hello"
+main {
+  ; write(1, msg, len)
+  mov rax, 1          ; sys_write
+  mov rdi, 1          ; stdout
+  lea rsi, [rip + msg]
+  mov rdx, 13
+  syscall
+  
+  ; exit(0)
+  mov rax, 60
+  xor rdi, rdi
+  syscall
+}
+
+.section data
+msg: db 72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100, 10, 0

@@ -1,0 +1,32 @@
+{
+  "comments": {
+    "lineComment": ";",
+    "blockComment": [
+      ";[",
+      "]"
+    ]
+  },
+  "brackets": [
+    { "open": "[", "close": "]", "languageId": "binasm" },
+    { "open": "(", "close": ")", "languageId": "binasm" },
+    { "open": "{", "close": "}", "languageId": "binasm" }
+  ],
+  "autoClosingBrackets": [
+    {
+      "language": "binasm",
+      "brackets": "()[]{}\"\'"
+    }
+  ],
+  "autoClosingQuotes": [
+    {
+      "language": "*",
+      "quotes": "\"'"
+    }
+  ],
+  "surroundingPairs": [
+    {
+      "language": "binasm",
+      "pairs": "()[]{}\"\'"
+    }
+  ]
+}
