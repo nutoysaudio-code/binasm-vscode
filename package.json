@@ -31,8 +31,9 @@
   ],
   "files": [
     "package.json",
-    "readme.md",
-    "changelog.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
     "language-configuration.json",
     "syntax/binasm.tmLanguage.json",
     "snippets/binasm.code-snippets",
