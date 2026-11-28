@@ -4,7 +4,7 @@
 - **Versión**: 1.0.1
 - **Publisher**: MartinAlejandroOviedo
 - **VSIX generado**: `releases/binasm-vscode-1.0.1.vsix`
-- **SHA256**: 272564aca045a05e336eddda493117c170861bd8c2921bc352ee4c43a0397df4
+- **SHA256**: 8f3ad0d042796d578e744db8138bd1811cf585154a541ada75f910a81df22b56
 
 ## Pasos para Publicar
 
