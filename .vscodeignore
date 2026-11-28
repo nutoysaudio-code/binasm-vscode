@@ -1,8 +1,0 @@
-.git/**
-.gitignore
-.vscode/**
-.vscodeignore
-releases/**
-PUBLISH.md
-*.vsix
-node_modules/**
