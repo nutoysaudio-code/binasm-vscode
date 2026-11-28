@@ -8,12 +8,12 @@
   "icon": "icons/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MartinAlejandroOviedo/binasm-vscode.git"
+    "url": "https://github.com/nutoysaudio-code/binasm-vscode.git"
   },
   "bugs": {
-    "url": "https://github.com/MartinAlejandroOviedo/binasm-vscode/issues"
+    "url": "https://github.com/nutoysaudio-code/binasm-vscode/issues"
   },
-  "homepage": "https://github.com/MartinAlejandroOviedo/binasm-vscode#readme",
+  "homepage": "https://github.com/nutoysaudio-code/binasm-vscode#readme",
   "keywords": [
     "binasm",
     "basm",
